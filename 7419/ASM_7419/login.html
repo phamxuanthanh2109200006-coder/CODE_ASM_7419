@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Academy</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5ee;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 13px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            display: none;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        .footer-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .footer-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Sign In</h2>
+        <p>Welcome back to your course</p>
+    </div>
+    <form id="loginForm">
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+
+        <div class="error-msg" id="globalError">Invalid email or password!</div>
+
+        <button type="submit" class="btn-submit">Sign In</button>
+    </form>
+    <div class="footer-link">
+        Don't have an account? <a href="signup.html">Sign up now</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const globalError = document.getElementById('globalError');
+        globalError.style.display = 'none';
+
+        // 1. CASE: ADMIN LOGIN
+        if (email === 'phamthanh06@gmail.com' && password === 'thanh21092006ok') {
+            // Save Admin login state
+            localStorage.setItem('isAdminLoggedIn', 'true');
+            localStorage.setItem('currentUser', JSON.stringify({
+                fullName: 'Pham Thanh (Admin)',
+                email: email,
+                role: 'admin'
+            }));
+
+            alert('Admin login successful!');
+            // Redirect to admin page
+            window.location.href = 'admin.html';
+            return;
+        }
+
+        // 2. CASE: STUDENT LOGIN (Retrieve from LocalStorage)
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const userFound = users.find(user => user.email === email && user.password === password);
+        if (userFound) {
+            // Student login successful
+            localStorage.setItem('currentUser', JSON.stringify({
+                id: userFound.id,
+                fullName: userFound.fullName,
+                email: userFound.email,
+                role: 'user'
+            }));
+            alert(`Welcome back, ${userFound.fullName}!`);
+            // Redirect to home page
+            window.location.href = 'index.html'; 
+        } else {
+            // Invalid email or password
+            globalError.style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>

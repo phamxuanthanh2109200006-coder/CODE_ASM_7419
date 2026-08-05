@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details - EduTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .instructor-avatar {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #0d6efd;
+        }
+        .course-img {
+            max-height: 400px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 12px;
+        }
+        .footer {
+            background-color: #111e30;
+            color: #ffffff;
+        }
+        /* Custom Style for Rating / Review */
+        .rating-num {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #212529;
+            line-height: 1;
+        }
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .star-rating i {
+            color: #ffc107;
+        }
+        .star-select i {
+            font-size: 1.5rem;
+            color: #ccc;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .star-select i.active,
+        .star-select i:hover {
+            color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <i class="fa-solid fa-graduation-cap text-warning me-2"></i>EduTech
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#courses-section">Courses</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">Contact & Map</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-outline-light btn-sm mx-lg-2 px-3 my-2 my-lg-0" href="profile.html">
+                                <i class="fa-regular fa-user me-1"></i> Account
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-warning btn-sm text-dark fw-bold px-3" href="art.html">
+                                <i class="fa-solid fa-cart-shopping me-1"></i> Cart (<span id="cart-count">0</span>)
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="bg-light py-3 border-bottom">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="index.html#courses-section" class="text-decoration-none">Courses</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumb-title" aria-current="page">Course Details</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <main class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                
+                <!-- Left Column: Course Image, Instructor Info & Reviews -->
+                <div class="col-lg-7">
+                    <img id="course-img" src="" alt="Course" class="course-img shadow-sm mb-4">
+                    
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-book-open text-primary me-2"></i>Course Content</h4>
+                    <p id="course-desc" class="text-secondary leading-relaxed mb-5"></p>
+
+                    <!-- INSTRUCTOR BOX (WITH IMAGE) -->
+                    <div class="card border-0 bg-light p-4 shadow-sm rounded-3 mb-5">
+                        <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-chalkboard-user me-2"></i>Instructor</h5>
+                        <div class="d-flex align-items-center gap-3">
+                            <!-- Instructor Image -->
+                            <img id="instructor-img" src="" alt="Instructor Photo" class="instructor-avatar shadow-sm">
+                            <div>
+                                <h5 class="fw-bold mb-1" id="instructor-name"></h5>
+                                <p class="text-muted small mb-1" id="instructor-role"></p>
+                                <p class="small text-secondary mb-0" id="instructor-bio"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PRODUCT / COURSE REVIEWS BLOCK -->
+                    <div class="card border-0 shadow-sm p-4 rounded-3 mb-4">
+                        <h4 class="fw-bold mb-4"><i class="fa-solid fa-star text-warning me-2"></i>Student Reviews</h4>
+                        
+                        <!-- Rating Overview -->
+                        <div class="row align-items-center mb-4 p-3 bg-light rounded-3">
+                            <div class="col-md-4 text-center border-end border-md-0 mb-3 mb-md-0">
+                                <div class="rating-num" id="avg-rating">4.9</div>
+                                <div class="star-rating my-2 fs-5">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star-half-stroke"></i>
+                                </div>
+                                <div class="text-muted small"><span id="total-reviews-count">0</span> reviews</div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="d-flex align-items-center mb-1">
+                                    <span class="small me-2" style="width: 40px;">5 stars</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="bg-warning progress-bar" role="progressbar" style="width: 85%;"></div>
+                                    </div>
+                                    <span class="small text-muted" style="width: 35px;">85%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-1">
+                                    <span class="small me-2" style="width: 40px;">4 stars</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="bg-warning progress-bar" role="progressbar" style="width: 10%;"></div>
+                                    </div>
+                                    <span class="small text-muted" style="width: 35px;">10%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-1">
+                                    <span class="small me-2" style="width: 40px;">3 stars</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="bg-warning progress-bar" role="progressbar" style="width: 5%;"></div>
+                                    </div>
+                                    <span class="small text-muted" style="width: 35px;">5%</span>
+                                </div>
+                                <div class="d-flex align-items-center mb-1">
+                                    <span class="small me-2" style="width: 40px;">2 stars</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="bg-warning progress-bar" role="progressbar" style="width: 0%;"></div>
+                                    </div>
+                                    <span class="small text-muted" style="width: 35px;">0%</span>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <span class="small me-2" style="width: 40px;">1 star</span>
+                                    <div class="progress flex-grow-1 me-2" style="height: 8px;">
+                                        <div class="bg-warning progress-bar" role="progressbar" style="width: 0%;"></div>
+                                    </div>
+                                    <span class="small text-muted" style="width: 35px;">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review Form -->
+                        <div class="border rounded p-3 mb-4 bg-body-tertiary">
+                            <h6 class="fw-bold mb-2"><i class="fa-regular fa-pen-to-square me-2"></i>Write your review</h6>
+                            <form id="review-form">
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">How would you rate this course?</label>
+                                    <div class="star-select" id="star-select">
+                                        <i class="fa-solid fa-star active" data-value="1"></i>
+                                        <i class="fa-solid fa-star active" data-value="2"></i>
+                                        <i class="fa-solid fa-star active" data-value="3"></i>
+                                        <i class="fa-solid fa-star active" data-value="4"></i>
+                                        <i class="fa-solid fa-star active" data-value="5"></i>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-md-6">
+                                        <input type="text" id="reviewer-name" class="form-control form-control-sm" placeholder="Your full name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" id="reviewer-email" class="form-control form-control-sm" placeholder="Contact email" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea id="reviewer-comment" class="form-control form-control-sm" rows="3" placeholder="Share your experience or thoughts about this course..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm fw-bold">
+                                    <i class="fa-solid fa-paper-plane me-1"></i> Submit Review
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Reviews Container -->
+                        <div id="reviews-container" class="d-flex flex-column gap-3">
+                            <!-- Dynamic reviews will be displayed here -->
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Price Info & Enroll Button -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm p-4 sticky-top" style="top: 90px;">
+                        <span class="badge bg-primary-subtle text-primary mb-2 align-self-start px-3 py-2">Professional Course</span>
+                        <h2 class="fw-bold mb-3" id="course-title"></h2>
+                        
+                        <div class="mb-3">
+                            <span class="h3 fw-bold text-danger me-2" id="course-price"></span>
+                        </div>
+
+                        <ul class="list-unstyled my-4 border-top border-bottom py-3">
+                            <li class="mb-2"><i class="fa-regular fa-clock text-primary me-2"></i><strong>Duration:</strong> 36 flexible learning hours</li>
+                            <li class="mb-2"><i class="fa-solid fa-layer-group text-primary me-2"></i><strong>Level:</strong> Basic to Advanced</li>
+                            <li class="mb-2"><i class="fa-solid fa-certificate text-primary me-2"></i><strong>Certificate:</strong> Issued upon completion</li>
+                            <li class="mb-2"><i class="fa-solid fa-infinity text-primary me-2"></i><strong>Access:</strong> Lifetime</li>
+                        </ul>
+
+                        <div class="d-grid gap-2">
+                            <button id="btn-add-cart" class="btn btn-warning btn-lg fw-bold text-dark">
+                                <i class="fa-solid fa-cart-plus me-2"></i>Enroll Now
+                            </button>
+                            <a href="index.html#courses-section" class="btn btn-outline-secondary">
+                                <i class="fa-solid fa-arrow-left me-2"></i>View other courses
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer py-5">
+        <div class="container text-center text-md-start">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h4 class="text-warning fw-bold mb-3">EduTech</h4>
+                    <p class="small mb-0">Hands-on practical technology & programming training system.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="small mb-1">Hotline: 0977 432 102</p>
+                    <p class="small mb-0">© 2026 EduTech. All rights reserved by Pham Xuan Thanh.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DYNAMIC JAVASCRIPT FOR PRODUCTS, INSTRUCTORS & REVIEWS -->
+    <script>
+        // COURSE & INSTRUCTOR DATABASE
+        const productsData = {
+            1: {
+                title: "Basic Front-End Web Development",
+                price: 1200000,
+                img: "https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=600",
+                desc: "This course helps you master core Web languages: HTML5, CSS3, and JavaScript. You will build modern web interfaces that are fully responsive on both mobile and desktop.",
+                instructorName: "Nguyen Van A",
+                instructorRole: "Front-End Web Developer Expert",
+                instructorBio: "Over 6 years of experience in web UI development for major tech corporations.",
+                instructorImg: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200"
+            },
+            2: {
+                title: "Basic Java Programming & OOP",
+                price: 1500000,
+                img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=600",
+                desc: "This course provides a solid Object-Oriented Programming (OOP) mindset using Java. Students practice building management applications, mastering data structures and applied algorithms.",
+                instructorName: "Tran Thi B",
+                instructorRole: "Senior Java Software Engineer",
+                instructorBio: "Specialist in Banking & Fintech system development with 8 years of experience.",
+                instructorImg: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200"
+            },
+            3: {
+                title: "SQL Database Design",
+                price: 990000,
+                img: "https://images.unsplash.com/photo-1627398242454-45a1465c2479?q=80&w=600",
+                desc: "Learn relational database normalization design, master basic to advanced SQL queries, write Stored Procedures, Triggers, and optimize data query speeds.",
+                instructorName: "Le Hoang C",
+                instructorRole: "Database Administrator (DBA)",
+                instructorBio: "Data management expert in SQL Server & MySQL for e-commerce systems.",
+                instructorImg: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200"
+            },
+            4: {
+                title: "IoT & ESP32 Smart Home Programming",
+                price: 1800000,
+                img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600",
+                desc: "Hands-on course connecting hardware devices to the Internet. You will use ESP32 microcontrollers, connect PIR motion sensors, LDR light sensors, DHT11 temperature/humidity sensors, and control them via apps.",
+                instructorName: "Pham Xuan Thanh",
+                instructorRole: "IoT Systems & Embedded Hardware Engineer",
+                instructorBio: "R&D in Smart Home solutions and cross-platform automation monitoring.",
+                instructorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200"
+            },
+            5: {
+                title: "C# & .NET MVC Core Programming",
+                price: 2200000,
+                img: "https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=600",
+                desc: "Learn how to build Enterprise Web applications using standard MVC pattern with C# and .NET Core. Integrate Entity Framework, role-based security, and connect SQL Server databases.",
+                instructorName: "Dang Van D",
+                instructorRole: "Architect / .NET Tech Lead",
+                instructorBio: "Software architecture consultant and designer for enterprise software projects.",
+                instructorImg: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200"
+            },
+            6: {
+                title: "Comprehensive ReactJS Course",
+                price: 1650000,
+                img: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=600",
+                desc: "Master ReactJS from basic to advanced: JSX, Components, State, Props, Hooks, Redux Toolkit, and work with RESTful APIs to create modern web applications.",
+                instructorName: "Vu Thi E",
+                instructorRole: "Senior Frontend Engineer",
+                instructorBio: "Passionate about building optimal user experiences and smooth UI.",
+                instructorImg: "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200"
+            },
+            7: {
+                title: "Data Analysis with Python",
+                price: 1400000,
+                img: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=600",
+                desc: "Use Python, Pandas, and NumPy to clean, process, and analyze data. Visualize business data into intuitive charts using Matplotlib & Seaborn.",
+                instructorName: "Bui Hoang F",
+                instructorRole: "Data Analyst Specialist",
+                instructorBio: "Years of experience in business data analysis and management reporting.",
+                instructorImg: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200"
+            },
+            8: {
+                title: "Introduction to Cybersecurity",
+                price: 1990000,
+                img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600",
+                desc: "Gain foundational knowledge in information security, identify common security vulnerabilities (OWASP Top 10), protect computer networks, and deploy defensive solutions.",
+                instructorName: "Ngo Van G",
+                instructorRole: "Cybersecurity & Security Specialist",
+                instructorBio: "Information security consultant and risk assessment expert for tech systems.",
+                instructorImg: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200"
+            },
+            9: {
+                title: "UI/UX Design with Figma",
+                price: 1100000,
+                img: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?q=80&w=600",
+                desc: "Master the Figma design tool. Learn user research workflows, draw Wireframes, design eye-catching UI interfaces, and create interactive Prototypes.",
+                instructorName: "Hoang Thu H",
+                instructorRole: "Lead UI/UX Designer",
+                instructorBio: "Over 5 years of experience in Mobile & Web app interface design.",
+                instructorImg: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200"
+            },
+            10: {
+                title: "Git & GitHub Source Code Management",
+                price: 500000,
+                img: "https://images.unsplash.com/photo-1618401471353-b98aedd07871?q=80&w=600",
+                desc: "Master basic to advanced Git commands: commit, branch, merge, rebase, conflict resolution, and efficient team collaboration workflows on GitHub.",
+                instructorName: "Pham Xuan Thanh",
+                instructorRole: "Software Project Manager",
+                instructorBio: "Experience in managing software projects and standardizing team workflows.",
+                instructorImg: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200"
+            },
+            11: {
+                title: "Software Project Management",
+                price: 2500000,
+                img: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?q=80&w=600",
+                desc: "Learn software development processes following the Agile/Scrum model. Planning, progress tracking, resource allocation, and project performance measurement (KPIs).",
+                instructorName: "Do Van K",
+                instructorRole: "Scrum Master / Agile Coach",
+                instructorBio: "Agile workflow trainer and coach for software development teams.",
+                instructorImg: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=200"
+            },
+            12: {
+                title: "Node.js & Express Web Programming",
+                price: 1750000,
+                img: "https://images.unsplash.com/photo-1527474305487-b87b222841cc?q=80&w=600",
+                desc: "Build high-speed Backends with Node.js and Express Framework. Design RESTful APIs, JWT user authentication, and connect MongoDB / MySQL databases.",
+                instructorName: "Trinh Van L",
+                instructorRole: "Fullstack JavaScript Developer",
+                instructorBio: "Specialist in real-time web application development and Cloud Microservices.",
+                instructorImg: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=200"
+            }
+        };
+
+        // SAMPLE REVIEWS DATA
+        const defaultReviews = [
+            {
+                name: "Tran Minh Quan",
+                rating: 5,
+                date: "20/07/2026",
+                comment: "Very practical course, knowledge is logically organized and easy to digest. The instructor is extremely supportive!",
+                avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100"
+            },
+            {
+                name: "Nguyen Thao Linh",
+                rating: 5,
+                date: "15/07/2026",
+                comment: "Well worth the money! Practical exercises closely align with real-world work projects.",
+                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100"
+            }
+        ];
+
+        // GET ID PARAMETER FROM URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id') || 1;
+
+        const currentProduct = productsData[productId] || productsData[1];
+
+        // RENDER DATA TO UI
+        document.title = currentProduct.title + " - EduTech";
+        document.getElementById('breadcrumb-title').innerText = currentProduct.title;
+        document.getElementById('course-title').innerText = currentProduct.title;
+        document.getElementById('course-price').innerText = currentProduct.price.toLocaleString('en-US') + "đ";
+        document.getElementById('course-img').src = currentProduct.img;
+        document.getElementById('course-desc').innerText = currentProduct.desc;
+
+        // Render Instructor Data
+        document.getElementById('instructor-name').innerText = currentProduct.instructorName;
+        document.getElementById('instructor-role').innerText = currentProduct.instructorRole;
+        document.getElementById('instructor-bio').innerText = currentProduct.instructorBio;
+        document.getElementById('instructor-img').src = currentProduct.instructorImg;
+
+        // HANDLE ENROLL BUTTON (ADD TO CART)
+        document.getElementById('btn-add-cart').addEventListener('click', function() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let isExist = cart.some(item => item.id == productId);
+            if (!isExist) {
+                cart.push({
+                    id: parseInt(productId),
+                    name: currentProduct.title,
+                    price: currentProduct.price,
+                    img: currentProduct.img
+                });
+                localStorage.setItem('cart', JSON.stringify(cart));
+            }
+            window.location.href = "art.html";
+        });
+
+        // UPDATE CART BADGE IN HEADER
+        function updateCartBadge() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+        updateCartBadge();
+
+        // ==================== REVIEWS HANDLING ====================
+        let selectedRating = 5;
+
+        // Handle star selection in form
+        const stars = document.querySelectorAll('#star-select i');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.getAttribute('data-value'));
+                stars.forEach((s, index) => {
+                    if (index < selectedRating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Function to get reviews by product from LocalStorage
+        function getReviews() {
+            const allReviews = JSON.parse(localStorage.getItem('course_reviews')) || {};
+            return allReviews[productId] || defaultReviews;
+        }
+
+        // Function to render review list into HTML
+        function renderReviews() {
+            const reviews = getReviews();
+            const container = document.getElementById('reviews-container');
+            document.getElementById('total-reviews-count').innerText = reviews.length;
+
+            container.innerHTML = '';
+
+            reviews.forEach(rev => {
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rev.rating) {
+                        starsHtml += '<i class="fa-solid fa-star text-warning"></i> ';
+                    } else {
+                        starsHtml += '<i class="fa-regular fa-star text-warning"></i> ';
+                    }
+                }
+
+                const card = `
+                    <div class="border-bottom pb-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="${rev.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100'}" class="user-avatar shadow-sm" alt="User">
+                                <div>
+                                    <h6 class="fw-bold mb-0 small">${rev.name}</h6>
+                                    <div class="star-rating extra-small" style="font-size: 0.8rem;">${starsHtml}</div>
+                                </div>
+                            </div>
+                            <span class="text-muted small">${rev.date}</span>
+                        </div>
+                        <p class="text-secondary small mb-0 ms-5 ps-2">${rev.comment}</p>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // Handle Form Submission for new Review
+        document.getElementById('review-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reviewer-name').value.trim();
+            const comment = document.getElementById('reviewer-comment').value.trim();
+            const today = new Date().toLocaleDateString('en-GB');
+
+            const newReview = {
+                name: name,
+                rating: selectedRating,
+                date: today,
+                comment: comment,
+                avatar: "https://drive.google.com/file/d/1LD9mSR5mSApp-mxHvYHnyYb-CBJ4fWka/view?usp=sharing"
+            };
+
+            let allReviews = JSON.parse(localStorage.getItem('course_reviews')) || {};
+            if (!allReviews[productId]) {
+                allReviews[productId] = [...defaultReviews];
+            }
+
+            allReviews[productId].unshift(newReview); // Add new review to the top
+            localStorage.setItem('course_reviews', JSON.stringify(allReviews));
+
+            // Reset form
+            document.getElementById('review-form').reset();
+            selectedRating = 5;
+            stars.forEach(s => s.classList.add('active'));
+
+            alert("Thank you for submitting your review!");
+            renderReviews();
+        });
+
+        // Initialize reviews load
+        renderReviews();
+    </script>
+</body>
+</html>
